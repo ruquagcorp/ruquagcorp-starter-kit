@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbershop - Fresh Cuts &amp; Sharp Lines</title>
+<meta name="description" content="Barbershop in CITY. Haircuts, beard trims, kids cuts, hot towel shaves. Instant quote and online booking.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #ffffff; line-height: 1.5; }
+  :root { --teal: #008080; --teal-dark: #005f5f; --silver: #e8e8e8; --silver-bg: #f4f4f4; --ink: #1a1a1a; --white: #ffffff; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .section { padding: 56px 0; }
+  .section.bg { background: #f4f4f4; }
+  .eyebrow { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #008080; font-weight: 700; margin-bottom: 8px; }
+  h1 { font-size: clamp(28px, 8vw, 40px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+  h2 { font-size: clamp(24px, 6vw, 32px); font-weight: 700; line-height: 1.25; margin-bottom: 16px; }
+  p { font-size: 16px; color: #333; margin-bottom: 16px; }
+  .btn { display: inline-block; background: #008080; color: #fff; padding: 14px 26px; border-radius: 8px; font-weight: 700; font-size: 16px; text-align: center; border: none; cursor: pointer; }
+  .btn:hover { background: #005f5f; }
+  .btn.outline { background: transparent; border: 2px solid #008080; color: #008080; }
+  .btn.outline:hover { background: #f4f4f4; }
+  .btn.full { width: 100%; }
+  .tel-link { color: #008080; font-weight: 700; text-decoration: underline; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e8e8e8; z-index: 50; }
+  header .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-size: 20px; font-weight: 800; color: #008080; }
+  nav ul { display: none; list-style: none; gap: 24px; }
+  nav a { font-weight: 600; font-size: 15px; }
+  .menu-toggle { display: none; background: none; border: 1px solid #008080; color: #008080; padding: 8px 14px; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: 700; }
+  .hero { background: #f4f4f4; padding: 72px 0 64px; }
+  .hero .container { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .hero-text h1 { margin-bottom: 16px; }
+  .hero-text p { font-size: 18px; color: #444; margin-bottom: 24px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-image { display: flex; justify-content: center; }
+  .hero-image .chair { width: 100%; max-width: 320px; border: 6px solid #008080; border-radius: 12px; background: #e8e8e8; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .service-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 22px; text-align: center; }
+  .service-card .icon { font-size: 32px; margin-bottom: 14px; }
+  .service-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: #555; margin-bottom: 0; }
+  .calculator-wrap { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 26px; max-width: 640px; margin: 0 auto; }
+  .calc-header { margin-bottom: 20px; }
+  .calc-header h2 { margin-bottom: 8px; }
+  .calc-header p { font-size: 15px; color: #555; margin-bottom: 0; }
+  .calc-field { margin-bottom: 16px; }
+  .calc-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1a1a1a; }
+  .calc-field select, .calc-field input { width: 100%; padding: 12px; border: 1px solid #b9b9b9; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; }
+  .calc-field select:focus, .calc-field input:focus { outline: 2px solid #008080; border-color: transparent; }
+  .addons { display: flex; flex-direction: column; gap: 10px; }
+  .addon { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .addon input { width: auto; }
+  .calc-result { margin-top: 22px; padding: 18px; background: #f4f4f4; border-radius: 8px; text-align: center; display: none; }
+  .calc-result.show { display: block; }
+  .calc-result .price { font-size: 32px; font-weight: 800; color: #008080; }
+  .calc-result .price span { font-size: 16px; font-weight: 400; }
+  .urgency { text-align: center; font-size: 14px; font-weight: 700; color: #005f5f; margin-top: 10px; }
+  .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .trust-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 20px; text-align: center; }
+  .trust-card strong { display: block; font-size: 16px; margin-bottom: 6px; color: #008080; }
+  .trust-card span { font-size: 14px; color: #555; }
+  .cta-bar { background: #008080; color: #fff; text-align: center; padding: 40px 0; }
+  .cta-bar h2 { color: #fff; margin-bottom: 12px; }
+  .cta-bar p { color: #e8e8e8; margin-bottom: 24px; }
+  .form-wrap { max-width: 640px; margin: 0 auto; }
+  form { background: #f4f4f4; border: 1px solid #e8e8e8; border-radius: 10px; padding: 26px; }
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1a1a1a; }
+  input, select, textarea { width: 100%; padding: 12px; border: 1px solid #b9b9b9; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #008080; border-color: transparent; }
+  footer { background: #1a1a1a; color: #e8e8e8; padding: 40px 0 24px; }
+  footer .container { text-align: center; }
+  footer p { color: #b9b9b9; font-size: 14px; margin-bottom: 6px; }
+  @media (min-width: 600px) {
+    nav ul { display: flex; }
+    .menu-toggle { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo">BARBERSHOP</div>
+    <button class="menu-toggle" aria-label="Menu">Menu</button>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#quote">Instant Quote</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <p class="eyebrow">Barbershop - CITY</p>
+      <h1>Fresh cuts. Sharp lines.</h1>
+      <p>Walk-ins welcome. Haircuts, beard trims, kids cuts, and hot towel shaves. Get your instant quote below.</p>
+      <div class="hero-actions">
+        <a href="#quote" class="btn">Get Instant Quote</a>
+        <a href="tel:PHONE" class="btn outline">Call PHONE</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="chair" style="height:240px;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg" id="services">
+  <div class="container">
+    <p class="eyebrow">Services</p>
+    <h2>Cuts and shaves done right</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">&#128075;</div>
+        <h3>Haircut</h3>
+        <p>Clean cut, sharp finish.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">&#128075;</div>
+        <h3>Beard Trim</h3>
+        <p>Shape and tidy your beard.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">&#128075;</div>
+        <h3>Kids Cut</h3>
+        <p>Gentle cut for young clients.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">&#128075;</div>
+        <h3>Hot Towel Shave</h3>
+        <p>Close shave with hot towel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quote">
+  <div class="container">
+    <p class="eyebrow">Instant Quote</p>
+    <div class="calculator-wrap">
+      <div class="calc-header">
+        <h2>What will your visit cost?</h2>
+        <p>Pick your service and add-ons. Price updates right away.</p>
+      </div>
+      <div class="calc-field">
+        <label for="service">Service</label>
+        <select id="service">
+          <option value="haircut">Haircut - $25</option>
+          <option value="beard">Beard Trim - $18</option>
+          <option value="kids">Kids Cut - $20</option>
+          <option value="shave">Hot Towel Shave - $35</option>
+        </select>
+      </div>
+      <div class="calc-field">
+        <label>Add-ons</label>
+        <div class="addons">
+          <label class="addon"><input type="checkbox" value="8" id="a1"> Hot Towel - $8</label>
+          <label class="addon"><input type="checkbox" value="10" id="a2"> Line Up - $10</label>
+          <label class="addon"><input type="checkbox" value="6" id="a3"> Neck Shave - $6</label>
+        </div>
+      </div>
+      <div class="calc-field">
+        <button type="button" class="btn full" onclick="calcQuote()">Calculate Price</button>
+      </div>
+      <div class="calc-result" id="result">
+        <p style="margin-bottom:6px; font-size:14px; color:#555;">Estimated price</p>
+        <div class="price">$<span id="amount">0</span></div>
+        <p style="margin-top:10px; font-size:14px; color:#555;">Taxes extra. Price confirmed at booking.</p>
+      </div>
+      <p class="urgency" style="margin-top:14px;">Weekend slots fill fast - book today.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg" id="book">
+  <div class="container">
+    <p class="eyebrow">Book Now</p>
+    <h2>Same-day appointments</h2>
+    <p>Book today and we will fit you in this week.</p>
+    <div class="form-wrap">
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option>
+            <option value="haircut">Haircut</option>
+            <option value="beard">Beard Trim</option>
+            <option value="kids">Kids Cut</option>
+            <option value="shave">Hot Towel Shave</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="datetime">Preferred Date &amp; Time</label>
+          <input type="datetime-local" id="datetime" name="datetime" required>
+        </div>
+        <button type="submit" class="btn full">Request Appointment</button>
+        <p class="urgency">Weekend slots fill fast - book today.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trust">
+  <div class="container">
+    <p class="eyebrow">Why Us</p>
+    <h2>Trusted by CITY clients</h2>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <strong>Walk-ins Welcome</strong>
+        <span>No appointment needed.</span>
+      </div>
+      <div class="trust-card">
+        <strong>Barber Experience</strong>
+        <span>Years behind the chair.</span>
+      </div>
+      <div class="trust-card">
+        <strong>Clean Shop</strong>
+        <span>Sanitized between every client.</span>
+      </div>
+      <div class="trust-card">
+        <strong>Google Reviews</strong>
+        <span>Real clients, real cuts.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Barbershop - CITY, STATE</p>
+    <p>PHONE &bull; EMAIL</p>
+    <p style="font-size:12px; color:#888;">&copy; 2026 Barbershop. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function calcQuote() {
+  const sel = document.getElementById('service');
+  const base = parseInt(sel.options[sel.selectedIndex].value.match(/\$(\d+)/)[1], 10);
+  const addons = document.querySelectorAll('#a1,#a2,#a3');
+  let total = base;
+  addons.forEach(function(el){ if (el.checked) total += parseInt(el.value, 10); });
+  const res = document.getElementById('result');
+  document.getElementById('amount').textContent = total.toFixed(2);
+  res.classList.add('show');
+}
+</script>
+</body>
+</html>

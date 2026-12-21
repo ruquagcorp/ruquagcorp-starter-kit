@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Auto Detailing - Car Detailing at Your Door</title>
+<meta name="description" content="Mobile auto detailing coming to you. Exterior wash, interior clean, ceramic coating. Book today in CITY.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; background: #ffffff; line-height: 1.5; }
+  :root { --teal: #008080; --teal-dark: #005f5f; --teal-light: #4db6ac; --silver: #e8e8e8; --silver-dark: #b9b9b9; --silver-bg: #f4f4f4; --ink: #1a1a1a; --white: #ffffff; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .section { padding: 56px 0; }
+  .section.bg { background: #f4f4f4; }
+  .eyebrow { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #008080; font-weight: 700; margin-bottom: 8px; }
+  h1 { font-size: clamp(28px, 8vw, 40px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+  h2 { font-size: clamp(24px, 6vw, 32px); font-weight: 700; line-height: 1.25; margin-bottom: 16px; }
+  p { font-size: 16px; color: #333; margin-bottom: 16px; }
+  .btn { display: inline-block; background: #008080; color: #fff; padding: 14px 26px; border-radius: 8px; font-weight: 700; font-size: 16px; text-align: center; border: none; cursor: pointer; }
+  .btn:hover { background: #005f5f; }
+  .btn.outline { background: transparent; border: 2px solid #008080; color: #008080; }
+  .btn.outline:hover { background: #f4f4f4; }
+  .btn.full { width: 100%; }
+  .tel-link { color: #008080; font-weight: 700; text-decoration: underline; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e8e8e8; z-index: 50; }
+  header .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-size: 20px; font-weight: 800; color: #008080; }
+  nav ul { display: none; list-style: none; gap: 24px; }
+  nav a { font-weight: 600; font-size: 15px; }
+  .menu-toggle { display: none; background: none; border: 1px solid #008080; color: #008080; padding: 8px 14px; border-radius: 6px; font-size: 15px; cursor: pointer; font-weight: 700; }
+  .hero { background: #f4f4f4; padding: 72px 0 64px; }
+  .hero .container { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+  .hero-text h1 { margin-bottom: 16px; }
+  .hero-text p { font-size: 18px; color: #444; margin-bottom: 24px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-image { display: flex; justify-content: center; }
+  .hero-image .car { width: 100%; max-width: 320px; border: 6px solid #008080; border-radius: 12px; background: #e8e8e8; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .service-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 22px; text-align: center; }
+  .service-card .icon { font-size: 32px; margin-bottom: 14px; }
+  .service-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: #555; margin-bottom: 0; }
+  .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .trust-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 20px; text-align: center; }
+  .trust-card strong { display: block; font-size: 16px; margin-bottom: 6px; color: #008080; }
+  .trust-card span { font-size: 14px; color: #555; }
+  .cta-bar { background: #008080; color: #fff; text-align: center; padding: 40px 0; }
+  .cta-bar h2 { color: #fff; margin-bottom: 12px; }
+  .cta-bar p { color: #e8e8e8; margin-bottom: 24px; }
+  .form-wrap { max-width: 640px; margin: 0 auto; }
+  form { background: #f4f4f4; border: 1px solid #e8e8e8; border-radius: 10px; padding: 26px; }
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #1a1a1a; }
+  input, select, textarea { width: 100%; padding: 12px; border: 1px solid #b9b9b9; border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #008080; border-color: transparent; }
+  .urgency { text-align: center; font-size: 14px; font-weight: 700; color: #005f5f; margin-top: 10px; }
+  footer { background: #1a1a1a; color: #e8e8e8; padding: 40px 0 24px; }
+  footer .container { text-align: center; }
+  footer p { color: #b9b9b9; font-size: 14px; margin-bottom: 6px; }
+  @media (min-width: 600px) {
+    nav ul { display: flex; }
+    .menu-toggle { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="logo">DETAILING</div>
+    <button class="menu-toggle" aria-label="Menu">Menu</button>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#trust">Why Us</a></li>
+        <li><a href="#book">Book</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <p class="eyebrow">Mobile Auto Detailing - CITY</p>
+      <h1>Your car detailed where it sits.</h1>
+      <p>We come to your home or office. Exterior wash and wax, interior deep clean, ceramic coating, and headlight restoration. No drive to the shop, no waiting room.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn">Get a Free Quote</a>
+        <a href="tel:PHONE" class="btn outline">Call PHONE</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="car" style="height:240px;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg" id="services">
+  <div class="container">
+    <p class="eyebrow">Services</p>
+    <h2>Detailing done at your door</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">&#128090;</div>
+        <h3>Exterior Wash &amp; Wax</h3>
+        <p>Paint protected, shine restored.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">&#128090;</div>
+        <h3>Interior Deep Clean</h3>
+        <p>Seats and carpets vacuumed and shampooed.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">&#128090;</div>
+        <h3>Ceramic Coating</h3>
+        <p>Long-term paint protection.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">&#128090;</div>
+        <h3>Headlight Restoration</h3>
+        <p>Clearer lights, safer night driving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trust">
+  <div class="container">
+    <p class="eyebrow">Why Us</p>
+    <h2>Trusted by CITY car owners</h2>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <strong>5-Star Google Reviews</strong>
+        <span>Real customers, real results.</span>
+      </div>
+      <div class="trust-card">
+        <strong>Before &amp; After Gallery</strong>
+        <span>See the difference we make.</span>
+      </div>
+      <div class="trust-card">
+        <strong>Satisfaction Guarantee</strong>
+        <span>Not happy? We make it right.</span>
+      </div>
+      <div class="trust-card">
+        <strong>Licensed &amp; Insured</strong>
+        <span>Protected detailers, protected vehicle.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg" id="book">
+  <div class="container">
+    <p class="eyebrow">Book Now</p>
+    <h2>Same-week slots available</h2>
+    <p>Book today and we will detail your vehicle this week.</p>
+    <div class="form-wrap">
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label for="vehicle">Vehicle Make &amp; Model</label>
+          <input type="text" id="vehicle" name="vehicle" required placeholder="Toyota Camry">
+        </div>
+        <div class="form-group">
+          <label for="address">Service Address</label>
+          <input type="text" id="address" name="address" required placeholder="123 Main St, CITY">
+        </div>
+        <div class="form-group">
+          <label for="service">Service Type</label>
+          <select id="service" name="service">
+            <option value="exterior">Exterior Wash &amp; Wax</option>
+            <option value="interior">Interior Deep Clean</option>
+            <option value="ceramic">Ceramic Coating</option>
+            <option value="headlights">Headlight Restoration</option>
+            <option value="full">Full Detail</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="datetime">Preferred Date &amp; Time</label>
+          <input type="datetime-local" id="datetime" name="datetime" required>
+        </div>
+        <button type="submit" class="btn full">Request Free Quote</button>
+        <p class="urgency">Same-week slots available - book today.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Mobile Auto Detailing - CITY, STATE</p>
+    <p>Licensed &amp; Insured &bull; PHONE &bull; EMAIL</p>
+    <p style="font-size:12px; color:#888;">&copy; 2026 Mobile Auto Detailing. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
